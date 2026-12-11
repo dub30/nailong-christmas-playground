@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100f1d">
+  <title>奶龙的奇妙圣诞树 · 奶龙游乐园</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/christmas-night.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ambient.css">
+  <link rel="stylesheet" href="troupe.css">
+  <link rel="stylesheet" href="show.css">
+  <script defer src="troupe.js"></script>
+  <script defer src="gesture.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="ambient.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="icon-library" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="m12 3-5 6h2l-4 5h3l-3.5 4h15L16 14h3l-4-5h2zM12 18v3"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="m11 5-5 4H3v6h3l5 4zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="i-muted" viewBox="0 0 24 24"><path d="m11 5-5 4H3v6h3l5 4zM16 9l5 6m0-6-5 6"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.3a2.4 2.4 0 0 1 4.7.5c0 1.9-2.5 2-2.5 4M12 16.7v.2"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 12V6.6a1.6 1.6 0 0 1 3.2 0v5.1-7.5a1.6 1.6 0 0 1 3.2 0v7-5.6a1.6 1.6 0 0 1 3.2 0v6.3-3.8a1.6 1.6 0 0 1 3.2 0V14c0 4.9-2.1 7.2-6.3 7.2h-.8c-2.7 0-4.5-1.6-6-3.8l-3.2-4.8a1.6 1.6 0 0 1 2.5-1.9l2.2 2.5"/></symbol>
+  <symbol id="i-fist" viewBox="0 0 24 24"><path d="M5.2 13V7.1a1.7 1.7 0 0 1 3.4 0v3.7-5a1.7 1.7 0 0 1 3.4 0v4.5-5.6a1.7 1.7 0 0 1 3.4 0v5.7-4.1a1.7 1.7 0 0 1 3.4 0v4.8m-13.6 2c0 2.1 2.3 4.3 3.3 5.4v2h7.9v-2.2a10.4 10.4 0 0 0 3.6-7 2 2 0 0 0-2.6-1.8l-5.1 1.8a1.8 1.8 0 0 0 1.2 3.4l2.3-.7"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5M4.3 10.4 7.7 9.5 6.8 6.1m10.4 11.8-.9-3.4 3.4-.9M6.8 17.9l.9-3.4-3.4-.9m15.4-3.2-3.4-.9.9-3.4"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 2.9 6.4L22 9.2l-5.2 5 1.3 7.1-6.1-3.5-6.1 3.5 1.3-7.1-5.2-5 7.1-.8z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2c.5 6.7 3.3 9.5 10 10-6.7.5-9.5 3.3-10 10-.5-6.7-3.3-9.5-10-10 6.7-.5 9.5-3.3 10-10Z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m8 5-6 6 6 6M3 11h10c5 0 7 2 7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+</svg>
+<header class="topbar">
+  <div class="shell bar-inner">
+    <a class="brand" href="#play" aria-label="奶龙游乐园首页">
+      <span class="brand-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#f5d387" d="m20 3.5 1.4 2.8 3 .5-2.2 2.1.5 3-2.7-1.5-2.7 1.5.5-3-2.2-2.1 3-.5z"/><path fill="#cbb6ff" d="M19.2 10.4a1 1 0 0 1 1.6 0l5.6 7.4c.5.7.1 1.4-.7 1.4h-1.8l5 6.2c.6.8.2 1.6-.8 1.6h-2.5l4 4.2c.7.7.3 1.6-.7 1.6H11.1c-1 0-1.4-.9-.7-1.6l4-4.2H12c-1 0-1.4-.8-.8-1.6l5-6.2h-1.8c-.8 0-1.2-.7-.7-1.4z"/><path stroke="#cbb6ff" stroke-width="3.5" stroke-linecap="round" d="M20 32v3"/></svg></span>
+      <span class="wordmark">奶龙游乐园<small>NAILONG PLAYGROUND</small></span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="#play" class="active"><svg class="icon"><use href="#i-tree"/></svg>互动乐园</a>
+      <a href="#collection"><svg class="icon"><use href="#i-grid"/></svg>挂件图鉴</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="sound" class="sound-button" title="关闭音效" aria-label="关闭音效" aria-pressed="true"><svg class="icon"><use href="#i-audio"/></svg></button>
+      <span class="separator"></span>
+      <button type="button" id="guide-open" class="guide-button"><svg class="icon"><use href="#i-help"/></svg><span>玩法指南</span></button>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <section id="play" class="stage" aria-labelledby="hero-title">
+    <div class="terrain">
+      <div class="world">
+        <img class="landscape" src="assets/christmas-night.webp" alt="雪夜中的立体圣诞树，树顶亮着金星，树下堆着彩色礼盒。">
+        <div id="tree-charms"></div>
+      </div>
+      <div class="snow" aria-hidden="true"></div>
+    </div>
+    <div class="hero-copy">
+      <div class="eyebrow hero-eyebrow"><span class="line"></span><span id="hero-kicker">CHRISTMAS WONDERLAND</span></div>
+      <h1 id="hero-title"><span>奶龙的</span><span class="title-stars" aria-hidden="true">✦<i>✧</i></span><br><em>奇妙圣诞树</em></h1>
+      <p class="hero-desc">轻点逗笑，张开手掌召集五色奶龙。<br>握拳，让它们合体打出大屏连环拳！</p>
+      <div class="hero-actions">
+        <button id="gesture-toggle" type="button" class="btn primary"><svg class="icon"><use href="#i-hand"/></svg><span>开启手势互动</span></button>
+        <button id="punch-toggle" type="button" class="btn secondary"><svg class="icon"><use href="#i-fist"/></svg><span>手动试玩</span></button>
+      </div>
+      <p id="camera-hint" class="camera-hint" role="status" hidden></p>
+    </div>
+    <div id="mode" class="mode"><i></i><span>点击互动模式</span></div>
+    <div class="scene-tools">
+      <button type="button" id="snow-toggle" title="关闭飘雪" aria-label="关闭飘雪" aria-pressed="true"><svg class="icon"><use href="#i-snow"/></svg></button>
+      <button type="button" id="fullscreen" title="全屏体验" aria-label="全屏体验"><svg class="icon"><use href="#i-full"/></svg></button>
+    </div>
+  </section>
+  <section id="collection" aria-labelledby="collection-title">
+    <div class="section-heading">
+      <div><div class="eyebrow section-kicker"><svg class="icon"><use href="#i-spark"/></svg>ORNAMENT COLLECTION</div><h2 id="collection-title">奶龙挂件图鉴</h2></div>
+      <div class="progress" aria-live="polite"><svg class="icon"><use href="#i-star"/></svg><span>已点亮</span><strong id="count">0</strong><span>/ 5</span></div>
+    </div>
+    <div id="cards" class="cards"></div>
+  </section>
+</main>
+<dialog id="show-stage" aria-labelledby="show-title" data-scene="tree">
+  <div class="show-scenery" aria-hidden="true"></div>
+  <div id="troupe-floor"></div>
+  <div class="boxing-screen">
+    <video id="boxing-film" playsinline loop preload="none" poster="assets/snow-boxing-poster.webp" aria-label="奶龙在挂满彩灯的圣诞树旁左右挥拳" src="assets/snow-boxing.mp4"></video>
+    <button id="film-retry" type="button" class="btn primary" hidden>播放打拳片段</button>
+  </div>
+  <header class="show-header">
+    <div class="show-brand"><svg class="icon"><use href="#i-spark"/></svg><span id="show-title">圣诞笑声剧场</span></div>
+    <div class="show-tools">
+      <button id="show-sound" type="button" class="show-tool" title="关闭音效" aria-label="关闭音效"><svg class="icon"><use href="#i-audio"/></svg></button>
+      <button id="show-exit" type="button" class="show-tool"><svg class="icon"><use href="#i-close"/></svg><span>返回圣诞树</span></button>
+    </div>
+  </header>
+  <div class="parade-title" aria-hidden="true"><small>CHRISTMAS PARADE</small><h2>笑声集合！</h2></div>
+  <footer class="show-footer">
+    <p class="show-cue" id="show-cue" role="status"></p>
+    <button id="show-action" type="button" class="btn"><svg class="icon"><use href="#i-fist"/></svg><span>握拳合体</span></button>
+  </footer>
+</dialog>
+<dialog id="guide" aria-labelledby="guide-title">
+  <button id="guide-close" type="button" aria-label="关闭玩法指南" class="dialog-close"><svg class="icon"><use href="#i-close"/></svg></button>
+  <div class="eyebrow section-kicker"><svg class="icon"><use href="#i-spark"/></svg>HOW TO PLAY</div>
+  <h2 id="guide-title">怎么玩？</h2>
+  <div class="guide-row"><span class="guide-icon"><svg class="icon"><use href="#i-star"/></svg></span><div><h3>逗奶龙笑</h3><p>点树上的挂件或下方图鉴，奶龙就会捧着肚子笑。集齐五种颜色，点亮整套图鉴。</p></div></div>
+  <div class="guide-row"><span class="guide-icon"><svg class="icon"><use href="#i-hand"/></svg></span><div><h3>张手集合，握拳合体</h3><p>开启手势互动，对镜头张开手掌，五只奶龙会从树上依次跳下来，排队捧腹大笑。握拳时它们合成一只，进入大屏打拳；再次张手即可重新列队。</p></div></div>
+  <div class="guide-row"><span class="guide-icon"><svg class="icon"><use href="#i-fist"/></svg></span><div><h3>手动试玩</h3><p>点击「手动试玩」召集奶龙，再点「握拳合体」。手势模式只在本机识别，返回圣诞树会关闭摄像头。</p></div></div>
+  <p class="guide-source"><a href="https://www.douyin.com/video/7688386557317902449" target="_blank" rel="noopener">打拳动作原片 · 抖音 @赤色夫人 ↗</a></p>
+  <button id="guide-done" type="button" class="btn primary">开始玩吧</button>
+</dialog>
+<p id="announce" class="sr-only" role="status"></p>
+</body>
+</html>

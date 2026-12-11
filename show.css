@@ -1,0 +1,65 @@
+#show-stage {
+  inset:0;
+  width:100vw; height:100dvh;
+  max-width:none; max-height:none;
+  margin:0; padding:0;
+  border:0; border-radius:0;
+  background:#141125; color:#fff5ed;
+  overflow:hidden; isolation:isolate;
+}
+#show-stage[open]{display:block}
+#show-stage::backdrop{background:#141125}
+body.show-open{overflow:hidden}
+.show-scenery,.boxing-screen,.boxing-screen video{position:absolute;inset:0;width:100%;height:100%}
+.show-scenery{
+  background:
+    linear-gradient(180deg,#130c3436,transparent 32%,transparent 71%,#2d1b5359),
+    url("assets/aurora-clearing.webp") center 58% / cover no-repeat;
+  animation:curtain-up .86s ease-out both;
+}
+@keyframes curtain-up{from{opacity:.12;transform:scale(1.025)}to{opacity:1;transform:none}}
+.show-header,.show-footer{position:absolute;left:0;right:0;z-index:5;pointer-events:none}
+.show-header{
+  top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:max(19px,env(safe-area-inset-top)) clamp(16px,3.6vw,58px) 22px;
+  background:linear-gradient(#12102e66,transparent);
+}
+.show-brand,.show-tools,.show-tool{display:flex;align-items:center}
+.show-brand{gap:9px;font-size:15px;letter-spacing:.085em;font-weight:720;text-shadow:0 1px 8px #251942}.show-brand .icon{color:#ffe0a6;width:23px;height:23px}
+.show-tools{gap:8px}.show-tool,.show-footer button,.boxing-screen button{pointer-events:auto}
+.show-tool{justify-content:center;gap:6px;min-height:38px;min-width:38px;padding:8px 11px;background:#211c36a8;border:1px solid #e1d5f95c;border-radius:20px;backdrop-filter:blur(10px);color:#fff6f1;font-size:12px}
+.show-tool .icon{width:16px;height:16px}.show-tool:hover{background:#31243f}
+.parade-title{position:absolute;top:clamp(75px,13%,150px);width:100%;text-align:center;pointer-events:none;text-shadow:0 3px 24px #2314378a;transition:opacity .25s}
+.parade-title small{display:block;font:700 clamp(9px,.8vw,14px)/1.5 "Segoe UI",sans-serif;letter-spacing:.38em;color:#ffdda5}
+.parade-title h2{margin:5px 0 0 .15em;font-size:clamp(30px,4.7vmin,70px);font-weight:900;line-height:1.15;letter-spacing:.07em}
+.show-footer{bottom:0;display:flex;flex-direction:column;align-items:center;gap:9px;padding:12px 16px max(27px,env(safe-area-inset-bottom))}
+.show-cue{width:fit-content;padding:3px 11px;border-radius:20px;font-size:clamp(11px,1vw,15px);text-align:center;line-height:1.6;letter-spacing:.03em;color:#fffaf6;background:#251735a6;backdrop-filter:blur(7px)}
+#show-action{background:#ffdf9b;border:1px solid #ffebc4;color:#321e24;width:auto;margin:0;min-width:150px;box-shadow:0 3px 14px #1d132d4a}
+#show-action:disabled{cursor:default;opacity:.85;transform:none}
+#show-stage[data-scene="fusion"] .parade-title,#show-stage[data-scene="boxing"] .parade-title{opacity:0}
+.boxing-screen{display:none;overflow:hidden;background:#100d14}
+[data-scene="boxing"] .boxing-screen{display:block;animation:film-in .22s ease-out both}
+[data-scene="boxing"] .show-scenery,[data-scene="boxing"] #troupe-floor{visibility:hidden}
+.boxing-screen video{object-fit:contain;background:transparent;filter:none}
+.boxing-screen::before{position:absolute;content:"";inset:-2%;background:linear-gradient(#170f1738,#19132c52),url("assets/aurora-clearing.webp") center/cover;filter:blur(5px)}
+#film-retry{position:absolute;inset:48% auto auto 50%;transform:translate(-50%,-50%)}
+@keyframes film-in{from{opacity:.3;transform:scale(.985)}to{opacity:1;transform:none}}
+[data-scene="boxing"] .show-footer{flex-direction:row;justify-content:flex-end;align-items:flex-end;gap:8px;padding:12px clamp(14px,3vw,45px) max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#100b1670)}
+[data-scene="boxing"] .show-cue{display:none}
+[data-scene="boxing"] #show-action{background:#1b1729b5;color:#fff8ef;border-color:#e2d9f55f;backdrop-filter:blur(8px);border-radius:22px;min-width:0;min-height:38px;padding:7px 14px;font-size:12px}
+.guide-source{font-size:11px;color:#c7b4da}.guide-source a:hover{text-decoration:underline}
+[data-scene="boxing"] .show-brand{visibility:hidden}
+.show-open .snow i{animation-play-state:paused}
+@media(max-width:760px){
+  .show-header{padding-top:max(13px,env(safe-area-inset-top))}.show-brand{font-size:13px;gap:5px}.show-brand .icon{width:18px;height:18px}.show-tools{gap:5px}
+  .show-footer{padding-bottom:max(35px,env(safe-area-inset-bottom))}.show-tool{min-width:34px;min-height:34px}
+  .show-scenery{background-position:center,55% 58%}
+  .parade-title{top:22%}.parade-title h2{font-size:clamp(35px,11vw,58px)}
+}
+@media(max-aspect-ratio:4/5){
+  .boxing-screen video{top:50%;height:auto;max-height:100%;transform:translateY(-50%);aspect-ratio:9/5;object-fit:contain}
+}
+@media(max-height:500px){
+  .show-header{padding-top:6px;padding-bottom:6px}.parade-title{top:12%}.parade-title h2{font-size:24px}
+  .show-footer{flex-direction:row;justify-content:center;padding-bottom:8px}#show-action{min-height:36px}.show-cue{font-size:11px}
+}

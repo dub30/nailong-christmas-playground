@@ -1,0 +1,146 @@
+#troupe-floor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+  isolation: isolate;
+}
+
+.troupe-slot {
+  position: absolute;
+  left: var(--slot);
+  top: calc(69% + var(--depth));
+  width: min(16.4cqw, 24cqh, 265px);
+  aspect-ratio: 300 / 440;
+  transform: translate(-50%, -100%);
+}
+
+.troupe-actor, .troupe-laugh {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+}
+
+.troupe-laugh img, .troupe-merged img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  filter: drop-shadow(0 3px 1px #230d4080) drop-shadow(1px 0 4px #ffedcc26);
+}
+
+.troupe-floor-shadow {
+  position: absolute;
+  left: -11%;
+  right: -11%;
+  bottom: -5.9%;
+  height: 11%;
+  opacity: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #140a23c9 12%, #22153591 42%, transparent 71%);
+}
+
+.troupe-floor-shadow::before {
+  content: "";
+  position: absolute;
+  inset: 2% 4%;
+  border: 1px solid var(--actor-tone);
+  border-radius: 50%;
+  opacity: .65;
+  box-shadow: 0 0 9px color-mix(in srgb,var(--actor-tone) 45%,transparent), inset 0 0 7px color-mix(in srgb,var(--actor-tone) 32%,transparent);
+}
+
+.troupe-slot.landed .troupe-floor-shadow {
+  opacity: .9;
+  animation: troupe-touchdown 390ms ease-out both;
+}
+
+.troupe-slot.landed .troupe-laugh {
+  animation: troupe-giggle var(--giggle-beat) ease-in-out infinite;
+}
+
+.troupe-chuckle {
+  position: absolute;
+  right: 1%;
+  top: 18%;
+  font: italic 950 clamp(12px, 2.1cqw, 32px)/1 "Microsoft YaHei", sans-serif;
+  color: var(--actor-tone);
+  -webkit-text-stroke: .35px #fff4df;
+  text-shadow: 1px 2px 1px #34213d;
+  opacity: 0;
+}
+
+.troupe-slot.landed .troupe-chuckle {
+  animation: troupe-chuckle 2.45s ease-out var(--laugh-delay) infinite;
+}
+
+.troupe-fusing .troupe-chuckle,
+.troupe-fusing .troupe-floor-shadow {
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+.troupe-fusing .troupe-laugh {
+  animation-play-state: paused !important;
+}
+
+.troupe-trails {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.troupe-merged {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 51%;
+  width: min(41cqw, 32cqh, 340px);
+  aspect-ratio: 300 / 440;
+  translate: -50% -50%;
+  transform-origin: center;
+}
+
+.troupe-merged::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -50%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #ffe7a88f, #d4923f55 30%, transparent 68%);
+}
+
+@keyframes troupe-touchdown {
+  0% { transform: scale(.62); opacity: .3 }
+  42% { transform: scale(1.08); opacity: .95 }
+  100% { transform: scale(1); opacity: .9 }
+}
+
+@keyframes troupe-giggle {
+  0%, 58%, 100% { transform: rotate(-1deg) scale(1) }
+  9%, 35% { transform: translateY(1%) rotate(-4deg) scale(1.045,.937) }
+  17% { transform: translateY(-2%) rotate(2.4deg) scale(.973,1.045) }
+  26% { transform: translateY(.7%) rotate(-2deg) scale(1.028,.963) }
+  44% { transform: translateY(-1.3%) rotate(1.8deg) scale(.984,1.022) }
+  78% { transform: rotate(-2.5deg) scale(1.008,.993) }
+}
+
+@keyframes troupe-chuckle {
+  0%, 35%, 100% { transform: translate(0, 0) rotate(-12deg) scale(.6); opacity: 0 }
+  41% { opacity: .96 }
+  55% { transform: translate(42%, -85%) rotate(9deg) scale(1.12); opacity: .85 }
+  65%, 99% { transform: translate(68%, -145%) rotate(16deg) scale(.88); opacity: 0 }
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .troupe-slot { width: 18.6cqw; top: calc(60% + var(--depth)) }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .troupe-laugh, .troupe-chuckle, .troupe-floor-shadow { animation: none !important }
+  .troupe-slot.landed .troupe-chuckle { opacity: .85 }
+}

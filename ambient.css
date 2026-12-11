@@ -1,0 +1,116 @@
+/* All positions are in the landscape's coordinate system, including in full screen. */
+.ambient-scene,
+.ambient-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ambient-scene { overflow: hidden; }
+.ambient-curtain {
+  position: absolute;
+  top: -1.5%;
+  left: -1%;
+  width: 102%;
+  height: 50%;
+  opacity: .88;
+  transform-origin: 50% 0;
+  animation: curtain-drift 16s ease-in-out infinite alternate;
+}
+@keyframes curtain-drift {
+  from { transform: translate(-.45%, -1.3%) skewX(-1.3deg) scaleY(.96); opacity: .72; }
+  to { transform: translate(.65%, 1.2%) skewX(1deg) scaleY(1.06); opacity: .96; }
+}
+
+.ambient-bulb,
+.ambient-star-glow,
+.ambient-glint {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  aspect-ratio: 1;
+}
+
+.ambient-bulb {
+  width: 2.05%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbe9 0 4%, #ffdf95c9 8%, #ffa32682 21%, #ffa33330 41%, transparent 70%);
+  animation: garland-shimmer 5.6s ease-in-out var(--delay) infinite;
+}
+@keyframes garland-shimmer {
+  0%, 82%, 100% { opacity: .12; }
+  39% { opacity: .26; }
+  56% { opacity: .97; }
+}
+.ambient-star-glow {
+  width: 14%;
+  background: radial-gradient(ellipse, #ffca6452, #ffa74028 34%, #fd8b4612 48%, transparent 70%);
+  animation: treetop-breathe 3.4s ease-in-out infinite alternate;
+}
+@keyframes treetop-breathe {
+  from { opacity: .45; }
+  to { opacity: .95; }
+}
+.ambient-glint {
+  width: 3%;
+  background: radial-gradient(circle, #fff9d4, #ffe9a1 42%, #ffbf6b78 69%, transparent 92%);
+  clip-path: polygon(50% 0%, 53% 38%, 58% 45%, 100% 50%, 59% 54%, 53% 60%, 50% 100%, 46% 60%, 41% 54%, 0% 50%, 42% 46%, 47% 40%);
+  animation: treetop-glint 6s var(--delay, 0s) ease-in-out infinite;
+}
+.ambient-glint.distant { width: .8%; opacity: .38; }
+@keyframes treetop-glint {
+  0%, 52%, 82%, 100% { opacity: .12; scale: .7; }
+  66% { opacity: .85; scale: 1; }
+}
+
+.ambient-burst { z-index: 2; overflow: visible; }
+.ambient-dust {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--spark-color);
+  background: currentColor;
+  box-shadow: 0 0 5px currentColor;
+  opacity: 0;
+  animation: ornament-dust var(--life) ease-out var(--lag) both;
+}
+.ambient-dust.star {
+  border-radius: 0;
+  clip-path: polygon(50% 0, 60% 37%, 100% 50%, 62% 60%, 50% 100%, 39% 61%, 0 50%, 38% 40%);
+}
+@keyframes ornament-dust {
+  0% { transform: translate(-50%,-50%) scale(.2); opacity: 0; }
+  15% { opacity: .98; }
+  66% { opacity: .94; }
+  100% { transform: translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--spin)) scale(.48); opacity: 0; }
+}
+.card.acting::after {
+  content: "";
+  position: absolute;
+  inset: -30% -80%;
+  pointer-events: none;
+  background: linear-gradient(108deg, transparent 42%, color-mix(in srgb, var(--tone) 23%, transparent) 51%, transparent 60%);
+  animation: ornament-sheen .72s ease-out both;
+}
+@keyframes ornament-sheen {
+  from { transform: translateX(-53%); }
+  to { transform: translateX(53%); }
+}
+
+.ambient-resting .ambient-scene *,
+.ambient-resting .charm-body,
+.ambient-resting .snow i { animation-play-state: paused; }
+.stage.performing .ambient-scene { visibility: hidden; }
+.stage.performing .ambient-burst { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ambient-scene * { animation: none !important; }
+  .ambient-bulb { opacity: .2; }
+  .ambient-star-glow { opacity: .6; }
+  .ambient-glint { opacity: .3; }
+  .ambient-burst, .card.acting::after { display: none; }
+}
